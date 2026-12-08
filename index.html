@@ -556,6 +556,75 @@ input[type=checkbox]{accent-color:var(--acc)}
 #profile-header-card button[onclick*="openUserProfile"],#rm-meta button{background:none!important;border:0!important;box-shadow:none!important}
 
 </style>
+<style id="ge-sticker">
+/* ===== v15 stickers: white die-cut edge, soft lift shadow, slight tilt ===== */
+:root{
+ --die:#fffdf8;
+ --stk:0 0 0 5px var(--die),0 0 0 6px rgba(58,48,36,.10),3px 6px 10px 5px rgba(58,48,36,.20);
+ --stk-s:0 0 0 3.5px var(--die),0 0 0 4.5px rgba(58,48,36,.10),2px 4px 6px 3px rgba(58,48,36,.20);
+ --stk-in:0 0 0 3px var(--die),1px 2px 4px 2px rgba(58,48,36,.16);
+}
+/* big stickers: cards */
+#phone-container .rounded-3xl,
+#phone-container .rounded-2xl:not(button):not(input):not(textarea):not(select):not(img):not(.ge-seg),
+#feed-stream>article,#feed-stream>div,
+#catalogue-recipes-grid>div,#catalogue-recipes-grid>button,
+#ge-hl>div,#ge-rl>div,#ge-rl>button,#pp-dynamic-list>div:not([id]),#meal-planner-slots>div,
+.ge-pp-row,.ge-top,#ge-inv,#ge-guest,#ge-goal-cta,#ge-coach>div,
+#ge-settings button[data-k],#ge-settings>div[style*="border-radius:14px"],
+#ge-add button[data-a="setmode"],#ge-add button[data-a="pick"],#ge-add button[data-a="open"],
+#ge-add button[style*="padding:16px 8px"],#ge-add button[data-a="cmp"][style*="padding:22px"],
+#ge-top5 #t5-picked>div,#ge-top5 #t5-sug>button{box-shadow:var(--stk)!important}
+/* stickers stuck on other stickers */
+#phone-container .rounded-3xl .rounded-2xl:not(button):not(input):not(.ge-seg),
+#phone-container .rounded-3xl .rounded-xl.border:not(button):not(input):not(select):not(.ge-seg),
+#feed-stream article div[class*="aspect-"],
+#profile-top5-list>div,#ge-lists>div:not(:first-child),
+#recipe-detail-modal .grid.grid-cols-4>div{box-shadow:var(--stk-in)!important}
+/* small stickers: buttons, chips, badges */
+.bg-emerald-500,.bg-emerald-400,.ge-b1,.ge-pp-f,.ge-b2,.ge-fbtn,
+#phone-container button[class*="bg-[#a9dfb3]"],#phone-container span[class*="bg-[#a9dfb3]"],
+#phone-container button[style*="background:#a9dfb3"],#ge-goal-line button,
+#ge-grow button,#ge-goals-wrap>button,.ge-ph button,.ge-top-p button,
+#tab-profile button[onclick*="tab-settings"],#feed-stream article button[onclick^="toggleFollowCreator"],
+#phone-container button.rounded-full:not([class*="w-"]):not(.ge-fab),
+#ge-hc button[data-p],#ge-hc button[data-f],#ge-rc [data-ro],#ge-rc [data-rf],#pp-dynamic-list [data-ish],#pp-dynamic-list [data-hrs],
+#ge-hl [data-log],#ge-rl [data-rl],#ge-lists [data-lt],
+#tab-feed header [onclick^="openGroceryCartTab"],.ge-streak-chip,#ge-pchip,
+#phone-container .ge-seg,#phone-container #ge-hc>div:first-child,#phone-container #pp-dynamic-list>div:has(>[data-im]),
+#profile-top5-list span.w-9,#profile-top5-list>div>div:first-child>span:first-child,
+#feed-stream div[class*="aspect-"] button.absolute,
+#ge-sheet button[data-s],#toast{box-shadow:var(--stk-s)!important}
+#feed-stream div[class*="aspect-"]:has(>img[src^="data:image/svg+xml"])>img{box-shadow:var(--stk-s)!important}
+.ge-fab{box-shadow:0 0 0 5px var(--die),0 0 0 6px rgba(58,48,36,.12),3px 7px 12px 5px rgba(58,48,36,.28)!important}
+#header-cart-badge{box-shadow:0 0 0 2.5px var(--die)!important}
+#phone-container .ge-seg>button[class*="bg-["]{box-shadow:0 0 0 2.5px var(--die),1px 2px 3px 2px rgba(58,48,36,.18)!important}
+
+/* a little tilt, alternating, like they were stuck on by hand */
+#feed-stream>*:nth-child(odd),#catalogue-recipes-grid>*:nth-child(odd),#ge-settings>button:nth-of-type(odd),
+#ge-hl>div:nth-child(odd),#profile-top5-list>div:nth-child(odd),#ge-lists>div:nth-child(even),
+#pp-dynamic-list>div:not([id]):nth-child(odd),#ge-add button[data-a="pick"]:nth-of-type(odd){transform:rotate(-.7deg)}
+#feed-stream>*:nth-child(even),#catalogue-recipes-grid>*:nth-child(even),#ge-settings>button:nth-of-type(even),
+#ge-hl>div:nth-child(even),#profile-top5-list>div:nth-child(even),#ge-lists>div:nth-child(odd):not(:first-child),
+#pp-dynamic-list>div:not([id]):nth-child(even),#ge-add button[data-a="pick"]:nth-of-type(even){transform:rotate(.6deg)}
+#profile-header-card{transform:rotate(-.5deg)}
+.ge-top,#ge-coach>div,#health-view-today>div:nth-child(odd){transform:rotate(.4deg)}
+#ge-grow>button:first-child,#feed-stream article button[onclick^="quickLogRecipeDirectly"],#ge-goals-wrap>button:first-child{transform:rotate(-2deg)}
+#ge-grow>button:last-child,#ge-goals-wrap>button:last-child,.ge-streak-chip{transform:rotate(1.5deg)}
+#tab-feed header [onclick^="openGroceryCartTab"]{transform:rotate(-3deg)}
+
+/* press like a sticker: flattens and the shadow tucks in */
+#phone-container button,#feed-stream>article,#catalogue-recipes-grid>*{transition:transform .12s ease,box-shadow .12s ease}
+#phone-container button:active:not(.ge-seg>button){transform:scale(.96) rotate(0)!important;box-shadow:0 0 0 3px var(--die),1px 1px 2px 2px rgba(58,48,36,.18)!important}
+
+/* room so the white edges never get clipped */
+#feed-stream{gap:20px!important;padding-top:6px}
+#phone-container .overflow-x-auto{padding-top:7px!important;padding-bottom:9px!important;padding-left:6px}
+#catalogue-recipes-grid{gap:16px!important}
+#profile-top5-list{gap:12px!important;display:flex;flex-direction:column}
+#ge-lists>div:not(:first-child){margin-bottom:10px!important}
+
+</style>
 </head>
 <body class="min-h-screen flex justify-center items-center antialiased selection:bg-indigo-500 selection:text-[#2e2a24]">
 
